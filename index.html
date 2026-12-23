@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070c14">
+  <title>Steel Bastion — Classic Tank Battle</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css?v=7">
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <div class="eyebrow"><span class="signal"></span> Arcade Defense · 1–2 Players</div>
+      <h1>Steel <span>Bastion</span></h1>
+      <p class="tagline">Hold the line. Break the siege. Defend the eagle.</p>
+    </header>
+
+    <main class="cabinet" id="cabinet">
+      <div class="screen-frame">
+        <canvas id="game" width="960" height="636" tabindex="0" aria-label="Steel Bastion — a top-down tank battle game"></canvas>
+        <div class="screen-glare" aria-hidden="true"></div>
+        <div class="screen-scanlines" aria-hidden="true"></div>
+      </div>
+
+      <div class="action-bar" role="group" aria-label="Game controls">
+        <button type="button" class="btn btn-amber" data-action="start1"><span class="btn-label">1 Player</span><kbd>Enter</kbd></button>
+        <button type="button" class="btn btn-ghost" data-action="start2"><span class="btn-label">2 Players</span><kbd>2</kbd></button>
+        <button type="button" class="btn btn-quiet" data-action="pause" disabled><span class="btn-label">Pause</span><kbd>P</kbd></button>
+        <button type="button" class="btn btn-quiet" data-action="mute" aria-pressed="false"><span class="btn-label">Sound: On</span><kbd>M</kbd></button>
+        <button type="button" class="btn btn-quiet" data-action="title"><span class="btn-label">Title</span><kbd>T</kbd></button>
+        <button type="button" class="btn btn-strategy" data-action="strategy" aria-haspopup="dialog" aria-pressed="false"><span class="btn-label">Strategy</span><kbd>H</kbd></button>
+      </div>
+
+      <div class="touch-controls" aria-label="Touch controls">
+        <div class="dpad" role="group" aria-label="Move">
+          <button type="button" class="tbtn tbtn-up" data-dir="up" aria-label="Move up">▲</button>
+          <button type="button" class="tbtn tbtn-left" data-dir="left" aria-label="Move left">◀</button>
+          <button type="button" class="tbtn tbtn-right" data-dir="right" aria-label="Move right">▶</button>
+          <button type="button" class="tbtn tbtn-down" data-dir="down" aria-label="Move down">▼</button>
+        </div>
+        <div class="touch-right">
+          <div class="touch-hint">Hold to move · tap to steer</div>
+          <button type="button" class="tbtn tbtn-fire" data-touch-fire aria-label="Fire">FIRE</button>
+        </div>
+      </div>
+    </main>
+
+
+    <dialog id="strategyDialog" class="strategy-dialog" aria-labelledby="strategyTitle">
+      <div class="strategy-inner">
+        <header class="strategy-head">
+          <div>
+            <div class="strategy-kicker">FIELD NOTES · DEFENSE STRATEGY</div>
+            <h2 id="strategyTitle">How to hold the eagle</h2>
+            <p class="strategy-sub">Patience beats speed. Let the enemy come to your guns, keep the brick ring alive, and use every gift.</p>
+          </div>
+          <button type="button" class="strategy-close" data-close-strategy aria-label="Close strategy">×</button>
+        </header>
+        <div class="strategy-body">
+          <div class="strategy-grid">
+            <article class="strategy-tip">
+              <span class="tip-num">01</span>
+              <h3>Guard the center lane</h3>
+              <p>The eagle sits at bottom-center. Most pushes come straight down the middle, so intercept hostiles <b>above the brick ring</b> rather than waiting at the base. Watch the two side lanes beside the base too.</p>
+            </article>
+            <article class="strategy-tip">
+              <span class="tip-num">02</span>
+              <h3>Shoot, then sidestep</h3>
+              <p>Fire, move perpendicular, fire again — never sit in the same lane as an incoming shell. Bricks are cover, but they break: use a corner to reload safely instead of standing in the open.</p>
+            </article>
+            <article class="strategy-tip">
+              <span class="tip-num">03</span>
+              <h3>Protect the brick ring</h3>
+              <p>If a hostile is chewing the wall around the eagle, kill it first. <b>Fortify</b> turns the ring to steel for 12 seconds; grab it before a push. Never fire toward the eagle — your own shells destroy it too.</p>
+            </article>
+            <article class="strategy-tip">
+              <span class="tip-num">04</span>
+              <h3>Pick targets by threat</h3>
+              <p><b>Dart</b> (fast) first, then <b>Striker</b> (rapid fire) and <b>Juggernaut</b> (armor — the pips above it show remaining HP; 2 hits early, 4 by Sector 04). Basic Raiders are slowest and safest to leave for last. Chain kills within 3.2s for a ×2–×5 score combo.</p>
+            </article>
+            <article class="strategy-tip">
+              <span class="tip-num">05</span>
+              <h3>Use the terrain</h3>
+              <p><b>Water</b> stops tanks but not shells. <b>Forest</b> hides tanks and shells under its canopy. <b>Ice</b> makes you slide a little. A max-level cannon can break <b>steel</b>; lower levels only chip brick.</p>
+            </article>
+            <article class="strategy-tip">
+              <span class="tip-num">06</span>
+              <h3>Grab every gift</h3>
+              <p>Shoot the flashing tanks. Lower sectors drop more: <b>Sector 01 has 7 gifts</b>, 02 has 5, 03 has 4, 04 has 3. The rotation is Star → Shield (12s) → Grenade → Repair → Freeze (8s) → Fortify (12s) → Extra Tank. <b>Repair</b> rebuilds any broken bricks in the eagle's ring. Star LV2 adds twin shots; LV3 shells pierce steel.</p>
+            </article>
+            <article class="strategy-tip">
+              <span class="tip-num">07</span>
+              <h3>Hold, don't chase</h3>
+              <p>You move at 60 px/s now — chasing across the map leaves the eagle open. Let tanks come down the lanes, take one or two shots from just above the wall, then reposition. Your first 3.2 seconds after spawning are shielded. If a gap looks tight, just push toward it: <b>lane assist</b> slides you up to half a cell into line automatically.</p>
+            </article>
+            <article class="strategy-tip">
+              <span class="tip-num">08</span>
+              <h3>Co-op: split the field</h3>
+              <p>Player 1 anchors the left/center; Player 2 covers the right and the base wall. Call out power-ups and share lanes. With two players the sectors field more active hostiles, so keep one tank near the eagle at all times.</p>
+            </article>
+          </div>
+          <div class="strategy-note">
+            <b>Quick reminder:</b> <span>4 starting tanks</span> · <span>3.2s spawn shield</span> · <span>20 hostiles per sector</span> · <span>lane assist on</span> · <span>combo up to ×5</span> · Sector 01 is slow and gentle; every sector ramps up speed, fire rate and armor. Open this guide any time with <kbd>H</kbd> or the <b>STRATEGY</b> button — the action freezes while you read.
+          </div>
+        </div>
+        <footer class="strategy-foot">
+          <span class="strategy-keys"><kbd>H</kbd> close · <kbd>P</kbd> pause · <kbd>T</kbd> title · <kbd>M</kbd> sound</span>
+          <button type="button" class="btn btn-amber" data-close-strategy>Back to battle</button>
+        </footer>
+      </div>
+    </dialog>
+
+    <section class="field-manual" aria-label="How to play">
+      <div class="manual-card">
+        <h2>Controls</h2>
+        <div class="key-row"><span class="who p1">P1</span><span><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> move</span><span><kbd>Space</kbd> fire</span></div>
+        <div class="key-row"><span class="who p2">P2</span><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move</span><span><kbd>F</kbd> fire</span></div>
+        <div class="key-row"><span class="who sys">SYS</span><span><kbd>P</kbd> pause</span><span><kbd>H</kbd> strategy</span><span><kbd>M</kbd> sound</span><span><kbd>T</kbd> title</span><span><kbd>Enter</kbd> start / retry</span></div>
+      </div>
+      <div class="manual-card">
+        <h2>Field manual</h2>
+        <ul class="tips">
+          <li><b>Sector difficulties ramp up:</b> Sector 01 is a gentle warm-up — only basic and fast tanks, slower shells and fewer active enemies. Each later sector adds tougher tanks, faster fire, stronger armour and more pressure.</li>
+          <li><b>Destroy every hostile</b> before they crack the eagle's brick wall.</li>
+          <li><b>Shoot flashing tanks</b> to drop a power-up: Star, Shield, Grenade, Repair, Freeze, Fortify, or Extra Tank. Lower sectors drop more gifts (Sector 01: 7 · Sector 02: 5 · Sector 03: 4 · Sector 04: 3).</li>
+          <li><b>Lane assist is on:</b> if a gap looks tight, just push toward it — your tank slides up to half a cell into line automatically. Chain kills within 3.2 seconds to build a ×2–×5 score combo.</li>
+          <li><b>Brick breaks. Steel holds.</b> A max-power cannon can punch through steel.</li>
+          <li><b>Watch your line of fire</b> around the eagle — and use trees for cover.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Steel Bastion — an original browser tribute to the 8-bit tank arcade era.</span>
+      <span class="footer-dim">No install. No network. Just one more run.</span>
+    </footer>
+  </div>
+  <script src="game.js?v=7"></script>
+</body>
+</html>
