@@ -2,6 +2,10 @@
 
 A complete, dependency-free browser game that recreates the feel of the classic 8-bit top-down tank arcade: defend the eagle, break through brick and steel, collect power-ups and survive four escalating sectors of 20 hostiles each.
 
+**▶ Play online:** https://dong-xiao.github.io/steel-bastion/
+
+[![Steel Bastion](screenshots/title.png)](https://dong-xiao.github.io/steel-bastion/)
+
 Everything is original procedural vector art and synthesized WebAudio — no Nintendo assets, sprites, or trademarks are used, and the game needs no network connection.
 
 ![Steel Bastion title screen](screenshots/title.png)
